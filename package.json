@@ -1,0 +1,37 @@
+{
+  "name": "nvidia-nim-model-probe",
+  "version": "1.0.0",
+  "description": "We swept all 82 models in NVIDIA's NIM catalog with a fail-fast probe ladder. Only 10 answered. The catalog is an unreliable narrator.",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "fmt": "biome format . --write",
+    "build": "bun build --target node --outdir ./dist src/index.ts"
+  },
+  "bin": {
+    "audit_endpoints": "./audit_endpoints.ts",
+    "bench": "./bench.ts",
+    "nim": "./nim.ts",
+    "probe": "./probe.ts",
+    "rank": "./rank.ts"
+  },
+  "dependencies": {
+    "undici": "^6.19.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/bun": "latest",
+    "typescript": "^5.5.0"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "private": true
+}
